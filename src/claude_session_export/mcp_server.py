@@ -1,6 +1,6 @@
 """MCP server exposing session-history tools to agents.
 
-Run as ``cse mcp`` (stdio transport). Same parsing / rendering / project
+Run as ``syne mcp`` (stdio transport). Same parsing / rendering / project
 discovery primitives as the CLI — this module is a thin wrapper.
 
 Tools:
@@ -285,7 +285,7 @@ def search_sessions(
 
 
 def run() -> None:
-    """Entry point for ``cse mcp`` — runs the FastMCP server on stdio."""
+    """Entry point for ``syne mcp`` — runs the FastMCP server on stdio."""
     mcp.run()
 
 

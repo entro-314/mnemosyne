@@ -12,8 +12,8 @@ You are being asked to export session(s) for the current project.
      are `transcript`, `compact`, `full`.
 2. Run the export via Bash, NOT via the MCP server (the CLI handles
    filesystem side-effects):
-   - Single session: `cse export <id> [--mode <mode>]`
-   - All sessions: `cse export-all [--mode <mode>]`
+   - Single session: `syne export <id> [--mode <mode>]`
+   - All sessions: `syne export-all [--mode <mode>]`
 3. Both commands write to `<project>/.claude-exports/` by default. Report
    the output path back to the user along with the filenames written.
 4. If you exported to a git-tracked project, suggest adding

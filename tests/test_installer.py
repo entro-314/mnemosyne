@@ -57,13 +57,13 @@ def test_plugin_json_has_required_fields(tmp_path, monkeypatch) -> None:
     assert "description" in manifest
 
 
-def test_mcp_config_points_at_cse_binary(tmp_path, monkeypatch) -> None:
+def test_mcp_config_points_at_syne_binary(tmp_path, monkeypatch) -> None:
     install_path, _ = _patched_paths(tmp_path, monkeypatch)
     installer.install_plugin(install_path)
 
     mcp_conf = json.loads((install_path / ".mcp.json").read_text(encoding="utf-8"))
     server = mcp_conf["mcpServers"]["mnemosyne"]
-    assert server["command"] == "cse"
+    assert server["command"] == "syne"
     assert server["args"] == ["mcp"]
 
 

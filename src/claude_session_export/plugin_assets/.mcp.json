@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "mnemosyne": {
-      "command": "cse",
+      "command": "syne",
       "args": ["mcp"]
     }
   }

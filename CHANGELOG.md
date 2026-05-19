@@ -12,17 +12,17 @@ session archive as input to other tools, sessions, or pipelines — not just
 read it.
 
 ### Added — operations
-- **`cse merge <ids…> -o file.md`** — combine multiple sessions into one
+- **`syne merge <ids…> -o file.md`** — combine multiple sessions into one
   document. Section breaks per session, ordered chronologically.
-- **`cse merge --all-from <project>`** — combine an entire project's
+- **`syne merge --all-from <project>`** — combine an entire project's
   sessions (the "collapse N raw sessions into a clean synthesis" workflow).
-- **`cse merge --all-projects`** — combine sessions across every known
+- **`syne merge --all-projects`** — combine sessions across every known
   project, with each section labelled by origin. Pair with `--since` /
   `--matching` for weekly digests or topic dumps across all your work.
-- **`cse merge --last N`** — after filters, keep only the N most-recent
+- **`syne merge --last N`** — after filters, keep only the N most-recent
   sessions. The "give me onboarding context — the last 5 sessions here"
   one-liner.
-- **`cse export-all --all-projects`** — write every project's sessions
+- **`syne export-all --all-projects`** — write every project's sessions
   into `<output>/<project>/<title>.md` (defaults to `~/claude-archive/`).
   The "back up every Claude Code conversation I've ever had" command.
 
@@ -54,7 +54,7 @@ read it.
 - **Per-project `index.json`** — `export-all` writes a manifest at the
   export root aggregating every session's metadata, sorted by
   `last_timestamp`. Disable with `--no-index`.
-- **Merge sidecar** — `cse merge` writes `<out>.meta.json` alongside the
+- **Merge sidecar** — `syne merge` writes `<out>.meta.json` alongside the
   merged document listing every included session with `project_slug`,
   `scope` (single-project / all-projects / ids), and the full session list.
 
@@ -82,10 +82,10 @@ read it.
 MCP server + Claude Code plugin sidecar.
 
 ### Added
-- **`cse mcp`** subcommand — runs a FastMCP server on stdio with six
+- **`syne mcp`** subcommand — runs a FastMCP server on stdio with six
   read-only tools: `list_projects`, `list_sessions`, `get_session_summary`,
   `get_session`, `recall_recent`, `search_sessions`.
-- **`cse install` / `cse uninstall`** — deploys / removes the Claude Code
+- **`syne install` / `syne uninstall`** — deploys / removes the Claude Code
   plugin sidecar at `~/.claude/plugins/mnemosyne/`. Registers
   a local-directory marketplace in `~/.claude/plugins/known_marketplaces.json`.
   Idempotent — safe to re-run for updates.
@@ -94,7 +94,7 @@ MCP server + Claude Code plugin sidecar.
     tools (e.g., "have I done X before?" → `search_sessions`).
   - Slash commands: `/recall <query>`, `/history`, `/summon <id>`,
     `/export <id|--all>`.
-  - `.mcp.json` referencing the global `cse mcp` binary (single source
+  - `.mcp.json` referencing the global `syne mcp` binary (single source
     of truth — `uv tool upgrade` updates the MCP server transparently).
 - Tests for installer (8) and MCP tools (10).
 
@@ -106,7 +106,7 @@ JSONL files to readable markdown for humans and agents.
 ### Added
 - **CLI** built on cyclopts 5 + rich:
   - Interactive default — picks a project, then sessions, then output dir.
-  - `cse list`, `cse export`, `cse export-all`, `cse projects`, `cse config-show`.
+  - `syne list`, `syne export`, `syne export-all`, `syne projects`, `syne config-show`.
 - **Three render modes** — `transcript` (default, prose only, ~13% of raw),
   `compact` (+ one-line tool summaries, ~49%), `full` (everything verbatim, ~93%).
 - **Title-based filenames** — slugified `ai_title` or first prompt, with

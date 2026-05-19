@@ -140,9 +140,9 @@ def uninstall_plugin(install_path: Path = DEFAULT_INSTALL_PATH) -> bool:
     return removed
 
 
-def cse_on_path() -> bool:
-    """Best-effort check that `cse` is callable from a fresh shell."""
-    return shutil.which("cse") is not None
+def syne_on_path() -> bool:
+    """Best-effort check that `syne` is callable from a fresh shell."""
+    return shutil.which("syne") is not None
 
 
 def print_post_install_instructions(result: InstallResult, *, console) -> None:
@@ -154,10 +154,10 @@ def print_post_install_instructions(result: InstallResult, *, console) -> None:
     elif result.already_existed:
         console.print("  marketplace already registered (re-installed in place)")
 
-    if not cse_on_path():
+    if not syne_on_path():
         console.print(
-            "\n[yellow]⚠ `cse` is not on PATH.[/yellow] The MCP server inside the "
-            "plugin invokes `cse mcp`; install globally with:\n"
+            "\n[yellow]⚠ `syne` is not on PATH.[/yellow] The MCP server inside the "
+            "plugin invokes `syne mcp`; install globally with:\n"
             "  [dim]uv tool install git+https://github.com/entro314-labs/mnemosyne[/dim]"
         )
 

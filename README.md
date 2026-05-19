@@ -13,28 +13,28 @@ that actually matter.
 
 | Workflow | Command |
 | --- | --- |
-| "Export all my sessions for this project as readable markdown" | `cse export-all` |
-| "Just the last month, please" | `cse export-all --since 2026-04-01` |
-| "Only the sessions about auth" | `cse export-all --matching '(?i)auth'` |
-| "Combine 3 sessions into one synthesis doc" | `cse merge abc123 def456 ghi789 -o synthesis.md` |
-| "All Godot work from this project in one document" | `cse merge --all-from scifigame --matching '(?i)godot' -o godot-archive.md` |
-| "Onboarding context — last 5 sessions concatenated" | `cse merge --all-from <project> --last 5 -o context.md` |
-| "What did I do this week, across every project" | `cse merge --all-projects --since 2026-05-13 -o week.md` |
-| "Back up every Claude Code conversation I've ever had" | `cse export-all --all-projects -o ~/claude-archive` |
-| "Give me JSONL to feed into an embedding pipeline" | `cse export-all --format jsonl` |
-| "Plain text I can paste into another LLM" | `cse export-all --format plain` |
-| "Let Claude itself search and load my past sessions" | `cse install` (the MCP server + plugin) |
+| "Export all my sessions for this project as readable markdown" | `syne export-all` |
+| "Just the last month, please" | `syne export-all --since 2026-04-01` |
+| "Only the sessions about auth" | `syne export-all --matching '(?i)auth'` |
+| "Combine 3 sessions into one synthesis doc" | `syne merge abc123 def456 ghi789 -o synthesis.md` |
+| "All Godot work from this project in one document" | `syne merge --all-from scifigame --matching '(?i)godot' -o godot-archive.md` |
+| "Onboarding context — last 5 sessions concatenated" | `syne merge --all-from <project> --last 5 -o context.md` |
+| "What did I do this week, across every project" | `syne merge --all-projects --since 2026-05-13 -o week.md` |
+| "Back up every Claude Code conversation I've ever had" | `syne export-all --all-projects -o ~/claude-archive` |
+| "Give me JSONL to feed into an embedding pipeline" | `syne export-all --format jsonl` |
+| "Plain text I can paste into another LLM" | `syne export-all --format plain` |
+| "Let Claude itself search and load my past sessions" | `syne install` (the MCP server + plugin) |
 
 ## Install (two commands)
 
 Requires Python 3.13+ and [uv](https://github.com/astral-sh/uv).
 
 ```bash
-# 1. install the package — puts `cse` and `cse mcp` on PATH globally
+# 1. install the package — puts `syne` and `syne mcp` on PATH globally
 uv tool install git+https://github.com/entro314-labs/mnemosyne
 
 # 2. (optional) wire the Claude Code plugin sidecar — adds slash commands + skill
-cse install
+syne install
 ```
 
 Step 2 copies the plugin into `~/.claude/plugins/mnemosyne/` and
@@ -43,15 +43,15 @@ mnemosyne@mnemosyne`. The CLI works fine without
 step 2; step 2 is only needed if you want `/recall`, `/history`, `/summon`,
 `/export` slash commands inside Claude Code.
 
-Update later: `uv tool upgrade mnemosyne && cse install`.
-Uninstall: `cse uninstall && uv tool uninstall mnemosyne`.
+Update later: `uv tool upgrade mnemosyne && syne install`.
+Uninstall: `syne uninstall && uv tool uninstall mnemosyne`.
 
 ## The three layers
 
 | Layer | Consumer | What it does |
 | --- | --- | --- |
-| **CLI (`cse`)** | You, in a terminal | Browse, export, merge, search. |
-| **MCP server (`cse mcp`)** | Any agent (incl. Claude Code) | 6 read-only tools that expose the same operations. |
+| **CLI (`syne`)** | You, in a terminal | Browse, export, merge, search. |
+| **MCP server (`syne mcp`)** | Any agent (incl. Claude Code) | 6 read-only tools that expose the same operations. |
 | **Claude Code plugin** | Claude Code specifically | `session-history` skill + `/recall`, `/history`, `/summon`, `/export` slash commands — wires Claude to its own past via the MCP. |
 
 All three share the same parser, renderer, project discovery, and noise
@@ -59,18 +59,18 @@ filtering.
 
 ## CLI
 
-Run `cse` with no arguments for an interactive picker. Otherwise:
+Run `syne` with no arguments for an interactive picker. Otherwise:
 
 ```bash
-cse list                            # sessions for the cwd's project
-cse export <id-or-prefix>           # single session → <project>/.claude-exports/
-cse export-all                      # every session in the project
-cse merge <id1> <id2> -o out.md     # combine specific sessions
-cse merge --all-from <project>      # combine every session from a project
-cse projects                        # registry of all known projects
-cse config-show                     # current settings file
-cse install / cse uninstall         # plugin sidecar
-cse mcp                             # MCP server on stdio (used by plugin)
+syne list                            # sessions for the cwd's project
+syne export <id-or-prefix>           # single session → <project>/.claude-exports/
+syne export-all                      # every session in the project
+syne merge <id1> <id2> -o out.md     # combine specific sessions
+syne merge --all-from <project>      # combine every session from a project
+syne projects                        # registry of all known projects
+syne config-show                     # current settings file
+syne install / syne uninstall         # plugin sidecar
+syne mcp                             # MCP server on stdio (used by plugin)
 ```
 
 ### Filters and scope (on `export-all` and `merge`)
@@ -86,7 +86,7 @@ cse mcp                             # MCP server on stdio (used by plugin)
 
 ### Output layout
 
-A `cse export-all` lands like this:
+A `syne export-all` lands like this:
 
 ```
 <project>/.claude-exports/
@@ -133,7 +133,7 @@ Unconditional cleanups, all modes:
 
 ## MCP server
 
-`cse mcp` speaks MCP over stdio. Six read-only tools:
+`syne mcp` speaks MCP over stdio. Six read-only tools:
 
 | Tool | Purpose |
 | --- | --- |
@@ -150,7 +150,7 @@ Manual MCP registration (without the plugin):
 {
   "mcpServers": {
     "mnemosyne": {
-      "command": "cse",
+      "command": "syne",
       "args": ["mcp"]
     }
   }
@@ -159,7 +159,7 @@ Manual MCP registration (without the plugin):
 
 ## Claude Code plugin
 
-After `cse install`, restart Claude Code, then run
+After `syne install`, restart Claude Code, then run
 `/plugin install mnemosyne@mnemosyne`. You get:
 
 | Command | What it does |
@@ -197,7 +197,7 @@ last_used = "2026-05-19T15:13:04+00:00"
 The registry is rebuilt from the filesystem each run; user-edited fields
 (`friendly_name`, `git_*`) are preserved. `last_used` updates whenever you
 export from a project. Claude Code's slug encoding (`/` → `-`) is lossy
-(`My-Projects` and `My/Projects` collide), so `cse` resolves the real local
+(`My-Projects` and `My/Projects` collide), so `syne` resolves the real local
 path by reading the `cwd` field stored inside each session record —
 authoritative, not heuristic.
 
@@ -224,7 +224,7 @@ src/claude_session_export/
   config.py         # TOML settings + project registry + git enrichment
   cli.py            # cyclopts app: list / export / export-all / merge / projects / install / mcp
   mcp_server.py     # FastMCP server with 6 read-only tools
-  installer.py      # cse install / uninstall — deploys plugin to ~/.claude/plugins/
+  installer.py      # syne install / uninstall — deploys plugin to ~/.claude/plugins/
   plugin_assets/    # bundled plugin templates (.claude-plugin/, skills/, commands/, .mcp.json)
 tests/
   test_parser.py / test_render.py / test_formats.py / test_cli_helpers.py
